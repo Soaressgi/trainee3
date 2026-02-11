@@ -1,17 +1,8 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
+import { DatabaseModule } from './database/database.module';
 import { UserModule } from './user/user.module';
-import { User } from './user/entities/user.entity';
 
 @Module({
-  imports: [
-    TypeOrmModule.forRoot({
-      type: 'sqlite',
-      database: 'db.sqlite',
-      entities: [User], // <--- Avisa que a tabela User existe
-      synchronize: true,
-    }),
-    UserModule,
-  ],
+  imports: [DatabaseModule, UserModule],
 })
 export class AppModule {}

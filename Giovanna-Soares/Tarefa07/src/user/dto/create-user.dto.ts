@@ -1,11 +1,12 @@
-import { IsString, IsNotEmpty } from 'class-validator';
+// src/user/dto/create-user.dto.ts
+import { IsString, IsNotEmpty, IsEmail } from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
   @IsNotEmpty()
-  login: string;
+  nome: string; // <--- Mudamos de 'name' para 'nome'
 
   @IsString()
   @IsNotEmpty()
-  name: string;
+  email: string; // <--- Mudamos de 'login' para 'email'
 }

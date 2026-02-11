@@ -1,79 +1,35 @@
-import { ConflictException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { CreateUserDto } from './dto/create-user.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
-import { User } from './entities/user.entity';
+import { Injectable, Inject } from '@nestjs/common';
 
 @Injectable()
-export class UserService { 
-  constructor(
-    @InjectRepository(User)
-    private readonly userRepository: Repository<User>,
-  ) {}
+export class UserService {
+  constructor(@Inject('SQLITE_DB') private readonly db: any) {}
 
-  // Tratamento no CREATE 
-  async create(createUserDto: CreateUserDto) {
-    try {
-      const userExists = await this.userRepository.findOneBy({ 
-        login: createUserDto.login 
-      });
-
-      if (userExists) {
-        throw new ConflictException('Esse login já está em uso.');
-      }
-
-      const user = this.userRepository.create(createUserDto);
-      return await this.userRepository.save(user);
-    } catch (error) {
-      if (error instanceof ConflictException) {
-        throw error;
-      }
-      throw new InternalServerErrorException('Erro ao salvar o usuário.');
-    }
+  async create(dto: any) {
+    const result = await this.db.run(
+      'INSERT INTO users (nome, email) VALUES (?, ?)',
+      [dto.nome, dto.email],
+    );
+    return { id: result.lastID, ...dto };
   }
 
-  // Tratamento no FIND ALL 
   async findAll() {
-    try {
-      return await this.userRepository.find();
-    } catch (error) {
-      throw new InternalServerErrorException('Erro ao buscar a lista de usuários.');
-    }
+    return await this.db.all('SELECT * FROM users');
   }
 
   async findOne(id: string) {
-    try {
-      const user = await this.userRepository.findOneBy({ id });
-      if (!user) {
-        throw new NotFoundException(`Usuário com ID ${id} não encontrado.`);
-      }
-      return user;
-    } catch (error) {
-      if (error instanceof NotFoundException) throw error;
-      throw new InternalServerErrorException('Erro ao buscar o usuário.');
-    }
+    return await this.db.get('SELECT * FROM users WHERE id = ?', [id]);
   }
 
-  // Tratamento no UPDATE 
-  async update(id: string, updateUserDto: UpdateUserDto) {
-    const user = await this.findOne(id);
-
-    try {
-      this.userRepository.merge(user, updateUserDto);
-      return await this.userRepository.save(user);
-    } catch (error) {
-      throw new InternalServerErrorException('Erro ao atualizar os dados do usuário.');
-    }
+  async update(id: string, dto: any) {
+    await this.db.run(
+      'UPDATE users SET nome = ?, email = ? WHERE id = ?',
+      [dto.nome, dto.email, id],
+    );
+    return { id, ...dto };
   }
 
   async remove(id: string) {
-    const user = await this.findOne(id);
-    
-    try {
-      return await this.userRepository.remove(user);
-    } catch (error) {
-      throw new InternalServerErrorException('Erro ao deletar o usuário.');
-    }
+    await this.db.run('DELETE FROM users WHERE id = ?', [id]);
+    return { deleted: true };
   }
 }
