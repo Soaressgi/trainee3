@@ -1,0 +1,34 @@
+<form [formGroup]="meuFormulario" (ngSubmit)="salvar()" class="form-container">
+
+  <div class="form-group">
+    <label>Nome:</label>
+    <input formControlName="nome" placeholder="Seu nome">
+  </div>
+
+  <div formArrayName="habilidades" class="box-container">
+    <h3>Habilidades (FormArray)</h3>
+    <div *ngFor="let ctrl of habilidades.controls; let i = index" class="linha-input">
+      <input [formControlName]="i" placeholder="Ex: Angular, Java...">
+    </div>
+    <button type="button" class="btn-secundario" (click)="adicionarHabilidade()">+ Adicionar Habilidade</button>
+  </div>
+
+  <div formGroupName="redesSociais" class="box-container">
+    <h3>Redes Sociais (FormRecord)</h3>
+    <div class="linha-input">
+      <input #novaRede placeholder="Ex: github, linkedin">
+      <button type="button" class="btn-secundario" (click)="adicionarRedeSocial(novaRede.value); novaRede.value = ''">
+        + Criar
+      </button>
+    </div>
+
+    <div *ngFor="let rede of chavesRedesSociais" class="linha-input">
+      <label>{{ rede }}:</label>
+      <input [formControlName]="rede" placeholder="Seu usuário">
+    </div>
+  </div>
+
+  <button type="submit" class="btn-principal" [disabled]="meuFormulario.invalid">
+    Salvar Formulário
+  </button>
+</form>
