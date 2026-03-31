@@ -1,0 +1,15 @@
+<nav class="bg-white m-4 p-4 rounded-full shadow-sm border border-pink-100 flex justify-between items-center">
+  <a routerLink="/" class="text-xl font-bold text-soft-pink ml-4">
+    Diário de Tarefas
+  </a>
+
+  <div class="flex gap-4 mr-4">
+    <a routerLink="/novo" class="bg-pastel-pink text-gray-700 px-4 py-2 rounded-full font-semibold hover:opacity-80 transition">
+      + Adicionar
+    </a>
+  </div>
+</nav>
+
+<main class="container mx-auto p-4">
+  <router-outlet></router-outlet>
+</main>

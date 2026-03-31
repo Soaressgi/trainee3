@@ -1,0 +1,43 @@
+<div class="bg-white p-8 rounded-3xl shadow-md border border-pink-50">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">Minhas Tarefas</h2>
+    <span class="text-sm text-gray-400">{{ tarefas().length }} itens na lista</span>
+  </div>
+
+  <table class="w-full">
+    <thead>
+      <tr class="text-soft-pink text-xs uppercase border-b border-pink-50">
+        <th class="p-4 text-left">ID</th>
+        <th class="p-4 text-left">Título</th>
+        <th class="p-4 text-left">Descrição</th>
+        <th class="p-4 text-center">Status</th>
+        <th class="p-4 text-center">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (t of tarefas(); track t.id) {
+        <tr class="border-b border-pink-50 hover:bg-pink-50/30 transition">
+          <td class="p-4 text-gray-400 text-sm">#{{ t.id }}</td>
+          <td class="p-4 font-semibold text-gray-700">{{ t.titulo }}</td>
+          <td class="p-4 text-gray-500 text-sm italic">{{ t.descricao }}</td>
+          <td class="p-4 text-center">
+            <span class="px-3 py-1 rounded-full text-xs font-bold"
+                  [ngClass]="t.concluida ? 'bg-green-100 text-green-700' : 'bg-pastel-purple text-purple-700'">
+              {{ t.concluida ? 'Concluída' : 'Pendente' }}
+            </span>
+          </td>
+          <td class="p-4 text-center space-x-4">
+            <button [routerLink]="['/editar', t.id]" class="text-purple-400 hover:text-purple-600 font-medium">Editar</button>
+            <button (click)="excluir(t.id)" class="text-pink-300 hover:text-pink-500 font-medium">Excluir</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="p-10 text-center text-gray-300 italic">
+            Nenhuma tarefa cadastrada.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

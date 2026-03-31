@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Quicksand', sans-serif !important;
+  background-color: #fff5f8; 
+  color: #4a4a4a;
+}
+
+.bg-pastel-pink { background-color: #ffdae9; }
+.bg-pastel-purple { background-color: #f3e5f5; }
+.text-soft-pink { color: #ff8fa3; }
